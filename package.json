@@ -1,0 +1,30 @@
+{
+  "name": "kairos-creative-os",
+  "version": "5.0.0",
+  "description": "KAIROS — The Community Edition AI Creative Operating System with Dual BYOK Neural Routing",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "latest",
+    "jszip": "^3.10.1",
+    "motion": "^12.36.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@types/three": "^0.183.1",
+    "@vitejs/plugin-react": "^4.2.1",
+    "typescript": "^5.2.2",
+    "vite": "^5.0.8"
+  }
+}

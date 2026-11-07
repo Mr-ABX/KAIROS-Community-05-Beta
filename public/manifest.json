@@ -1,0 +1,17 @@
+{
+  "name": "KAIROS Creative OS",
+  "short_name": "KAIROS",
+  "description": "Professional AI Creative Cockpit & Marketing Suite powered by Gemini and OpenRouter.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

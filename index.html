@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>KAIROS | The Creative AI Cockpit</title>
+    <meta name="theme-color" content="#09090b" />
+    <meta name="description" content="KAIROS: Professional BYOK Creative AI Cockpit & Marketing Engine" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              cockpit: {
+                bg: '#09090b', // Zinc 950
+                panel: '#18181b', // Zinc 900
+                surface: '#27272a', // Zinc 800
+                border: '#3f3f46', // Zinc 700
+                text: '#e4e4e7', // Zinc 200
+                subtext: '#a1a1aa', // Zinc 400
+                accent: '#7c3aed', // Violet 600
+                accentHover: '#8b5cf6', // Violet 500
+                neon: '#a78bfa', // Violet 400
+                safe: '#10B981', // Emerald 500
+                danger: '#ef4444', // Red 500
+              },
+              fontFamily: {
+                sans: ['Inter', 'system-ui', 'sans-serif'],
+                mono: ['JetBrains Mono', 'monospace'],
+              }
+            },
+            backgroundImage: {
+              'grid-pattern': "linear-gradient(to right, #27272a 1px, transparent 1px), linear-gradient(to bottom, #27272a 1px, transparent 1px)",
+            },
+            keyframes: {
+              'fade-slide-up': {
+                '0%': { opacity: '0', transform: 'translateY(8px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            },
+            animation: {
+              'fade-slide-up': 'fade-slide-up 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+      body {
+        background-color: #09090b;
+        color: #e4e4e7;
+        font-family: 'Inter', sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      
+      /* HI-FI MODE INJECTION */
+      .hi-fi-mode {
+          --backdrop-blur: blur(40px);
+          --backdrop-opacity: 0.85;
+      }
+      .hi-fi-mode * {
+          transition: backdrop-filter 0.5s ease, background-color 0.5s ease;
+      }
+      .hi-fi-mode .backdrop-blur-md { backdrop-filter: var(--backdrop-blur) !important; }
+      .hi-fi-mode .bg-cockpit-bg\/95 { background-color: rgba(9,9,11, var(--backdrop-opacity)) !important; }
+
+      /* Utility: Completely hide scrollbars */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none !important; /* IE and Edge */
+        scrollbar-width: none !important; /* Firefox */
+      }
+
+      /* Global Sleek Minimal Scrollbars */
+      ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 9999px;
+        transition: background-color 0.2s ease;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.25); 
+      }
+
+      /* Premium Inputs */
+      .input-premium {
+        background: #18181b;
+        border: 1px solid #3f3f46;
+        transition: all 0.2s ease;
+      }
+      .input-premium:focus {
+        border-color: #7c3aed;
+        box-shadow: 0 0 0 1px #7c3aed;
+        outline: none;
+      }
+
+      /* Glass Panel */
+      .glass-panel {
+        background: rgba(24, 24, 27, 0.8);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      /* 3D Cube Styles */
+      .scene {
+        perspective: 600px;
+        width: 80px;
+        height: 80px;
+        margin: 0 auto;
+      }
+      .cube {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.5s ease-out;
+      }
+      .cube-face {
+        position: absolute;
+        width: 80px;
+        height: 80px;
+        border: 1px solid rgba(124, 58, 237, 0.5);
+        background: rgba(124, 58, 237, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        font-weight: bold;
+        color: white;
+        cursor: pointer;
+        backface-visibility: visible;
+        user-select: none;
+        box-shadow: inset 0 0 15px rgba(124, 58, 237, 0.2);
+      }
+      .cube-face:hover {
+        background: rgba(124, 58, 237, 0.4);
+        border-color: rgba(124, 58, 237, 0.8);
+      }
+      .face-front  { transform: rotateY(  0deg) translateZ(40px); }
+      .face-right  { transform: rotateY( 90deg) translateZ(40px); }
+      .face-back   { transform: rotateY(180deg) translateZ(40px); }
+      .face-left   { transform: rotateY(-90deg) translateZ(40px); }
+      .face-top    { transform: rotateX( 90deg) translateZ(40px); }
+      .face-bottom { transform: rotateX(-90deg) translateZ(40px); }
+
+      /* Marquee Animation */
+      @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      .animate-marquee {
+        animation: marquee 40s linear infinite;
+      }
+      .pause-marquee:hover {
+        animation-play-state: paused;
+      }
+    </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "three": "https://esm.sh/three@^0.182.0",
+    "three/": "https://esm.sh/three@^0.182.0/",
+    "vite": "https://esm.sh/vite@^7.3.0",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
